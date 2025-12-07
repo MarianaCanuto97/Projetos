@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2 class="mb-3 text-center">Novo Agendamento</h2>
+<form method="post" class="border p-4 bg-white rounded">
+    <div class="mb-3">
+        <label class="form-label">Nome do Cliente:</label>
+        <input type="text" name="cliente" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Data do Evento:</label>
+        <input type="date" name="data" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Hora:</label>
+        <input type="time" name="hora" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tipo de Evento:</label>
+        <input type="text" name="tipo_evento" class="form-control" placeholder="Aniversário, Casamento, etc.">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Observações:</label>
+        <textarea name="observacoes" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-danger">Salvar</button>
+    <a href="/" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

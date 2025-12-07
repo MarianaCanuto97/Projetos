@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2 class="mb-3 text-center">Agenda de Eventos</h2>
+<table class="table table-bordered table-striped">
+    <thead class="table-danger">
+        <tr>
+            <th>Cliente</th>
+            <th>Data</th>
+            <th>Hora</th>
+            <th>Tipo de Evento</th>
+            <th>Observações</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for a in agendamentos %}
+        <tr>
+            <td>{{ a[1] }}</td>
+            <td>{{ a[2] }}</td>
+            <td>{{ a[3] }}</td>
+            <td>{{ a[4] }}</td>
+            <td>{{ a[5] }}</td>
+            <td><a href="/excluir/{{ a[0] }}" class="btn btn-sm btn-danger">Excluir</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% if agendamentos|length == 0 %}
+<p class="text-center text-muted">Nenhum agendamento registrado.</p>
+{% endif %}
+{% endblock %}
